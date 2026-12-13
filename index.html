@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 设计方法手册</title>
+<meta name="description" content="把 AI 产出的东西做成可验收的交付物：先写规格，用黄金集固定标准，用 read-back 锁住约束，把不能交给模型的决定留给人。">
+<meta property="og:title" content="AI 设计方法手册">
+<meta property="og:description" content="把 AI 产出的东西做成可验收的交付物：先写规格，用黄金集固定标准，用 read-back 锁住约束，把不能交给模型的决定留给人。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/style.css">
+<style>:root{--accent:#2b4a6f;--accent-soft:#e8eef5}</style>
+</head>
+<body>
+<a class="skip" href="#app">跳到内容</a>
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">AI DESIGN FIELD BOOK · 2026.12.01</p>
+    <h1>AI 设计方法手册</h1>
+    <p class="lede">把 AI 产出的东西做成可验收的交付物：先写规格，用黄金集固定标准，用 read-back 锁住约束，把不能交给模型的决定留给人。</p>
+    <ul class="stats"><li><b>14</b><span>章方法</span></li><li><b>4</b><span>类场景</span></li><li><b>5</b><span>份模板</span></li><li><b>1</b><span>页速查</span></li></ul>
+    <nav class="links"><a href="https://github.com/UP-William/ai-design-fieldbook" target="_blank" rel="noopener">GitHub 仓库</a><a href="docs/00-index.md">全部章节（Markdown）</a><a href="data/fieldbook.json">数据 fieldbook.json</a><a href="AGENTS.md">AGENTS.md（给 Codex）</a></nav>
+  </div>
+</header>
+<main id="app" class="wrap">
+  <section class="toolbar" aria-label="筛选">
+    <div class="tb-row">
+      <input id="q" type="search" autocomplete="off" aria-label="搜索">
+      <select id="facet" aria-label="筛选" hidden></select>
+      <select id="sort" aria-label="排序"></select>
+    </div>
+    <div class="chips" id="groups" role="group" aria-label="分类"></div>
+    <p class="count" id="count" aria-live="polite"></p>
+  </section>
+  <section class="cards" id="list"></section>
+  <button class="more" id="more" type="button" hidden>显示更多</button>
+  <noscript><p class="empty">这个页面用 JavaScript 渲染数据。原始数据见 data/ 目录，方法说明见 docs/。</p></noscript>
+</main>
+<footer>
+  <div class="wrap">
+    <p><b>AI 设计方法手册</b> · 核验日 2026-12-01 · 内容 CC BY 4.0</p>
+    <ul><li>这是一份公开的方法笔记，不含个人身份、学校、财务与私人文本。</li><li>所有示例数字仅用于演示口径，不构成任何申请、投资或雇佣建议。</li><li>发现错误请开 issue；引用请标注仓库地址与核验日。</li></ul>
+  </div>
+</footer>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
