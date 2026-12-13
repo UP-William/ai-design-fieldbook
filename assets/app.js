@@ -82,7 +82,7 @@
 
   function render() {
     var list = D.filter(match).sort(cmp);
-    $('count').textContent = '共 ' + list.length + ' 条' + (S.countSuffix || '') +
+    $('count').textContent = '共 ' + list.length + (S.countSuffix || ' 条') +
       (state.q ? '，匹配「' + state.q + '」' : '') + ' · 核验日 ' + (S.updated || '');
     var slice = list.slice(0, state.shown);
     $('list').innerHTML = slice.length ? slice.map(card).join('') :

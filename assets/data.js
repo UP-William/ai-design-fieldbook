@@ -42,7 +42,7 @@ window.SITE = {
   }
  ],
  "searchHint": "搜索：规格、黄金集、read-back、验收、交接…",
- "countSuffix": "章节"
+ "countSuffix": " 章"
 };
 window.DOCS = [
  {
