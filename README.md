@@ -2,7 +2,7 @@
 
 把一次试用变成下一次合作：AI 实践、留学资助、设计求职三份清单合成的一个单页指南。整站是一个自包含的 HTML 文件，下载后双击就能用，不依赖网络、构建工具或第三方服务。
 
-- 在线（私有）：https://up-william.github.io/ai-design-fieldbook/
+- 在线：https://up-william.github.io/design-guide/
 - 本地：直接打开 <code>index.html</code>
 - 数据：59 条 AI 实践线索、65 条留学资助路径、200 条岗位与团队线索
 - 更新日：2026-12-13
@@ -52,7 +52,7 @@ python scripts/validate.py
 
 ## 边界
 
-本仓库是个人资料库，含个人规划与部分非公开信息，仓库保持私有。请勿公开转载、截图外传或提交到公开索引。页面已加 <code>noindex</code>。
+本仓库保存源数据、模板与脚本，保持私有。对外公开的只有发布页 <https://up-william.github.io/design-guide/>：它由构建产物单独托管，不含源数据、提交历史或本 README。
 
 ## 许可
 

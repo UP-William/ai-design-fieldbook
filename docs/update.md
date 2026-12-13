@@ -25,13 +25,22 @@ git push origin main
 
 ## 发布
 
-仓库私有，不启用 GitHub Pages；需要在线预览时在本地起服务：
+源码仓库保持私有，公开页单独托管：
+
+https://up-william.github.io/design-guide/
+
+发布步骤：
+
+1. 在私有仓库重建并校验：
 
 ~~~bash
-python -m http.server 8000
+python scripts/build.py
+python scripts/validate.py
 ~~~
 
-如需临时分享，导出 <code>index.html</code> 单文件即可，数据已内嵌。
+2. 在工作区运行 <code>_deploy/build_public.py</code>，生成带 description、图标、分享卡的发布副本。
+3. 把 <code>_deploy/design-guide/index.html</code> 复制到发布库，提交推送，Pages 自动发布。
+4. 打开公开地址，手机与桌面各看一遍。发布副本只改 <code>head</code>，正文与 <code>index.html</code> 逐字节一致。
 
 ## 打包（安装包）
 
