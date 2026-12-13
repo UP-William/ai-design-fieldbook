@@ -1,69 +1,71 @@
-# AGENTS.md — 给 Codex 的工作说明
+# AGENTS.md — 给编码代理的维护说明
 
-本仓库是《AI 设计方法手册》：14 章公开方法笔记 + 一个静态站点。你是接手维护的编码代理，按下面的约定工作，不要重新发明结构。
+本仓库是《设计行动指南》：一个自包含的单页站点，数据在 <code>data/guide.json</code>，页面由脚本生成。按下面的约定工作，不要重新发明结构。
 
 ## 1. 目标与非目标
 
-**目标**：让读者能照着章节做出可验收的 AI 交付物；让站点在 GitHub Pages 与本地文件系统都能打开。
+**目标**：让读者在一个页面里完成三件事——挑一个本周能参加的活动、核对一条资助路径的预算、找到一批能投的岗位；每条都能点回官方页面。
 
-**非目标**：不做后端、不接数据库、不加登录、不引入前端框架。这个仓库刻意保持零构建依赖。
+**非目标**：不做后端、不接数据库、不加登录、不引入前端框架或 CDN。页面必须能离线双击打开。
 
-## 2. 不变量（不要改）
+## 2. 不变量
 
-- 章节编号 <code>01</code>–<code>14</code> 稳定；新增章节用 <code>15</code> 起，不重排旧编号。
-- <code>data/fieldbook.json</code> 的字段名与层级固定：<code>meta</code> 与 <code>chapters[]</code>，章节键为 <code>id, slug, group, title, sub, essence, body</code>。
-- <code>group</code> 只能是 <code>方法</code>、<code>评测</code>、<code>交付</code>、<code>执行</code> 四者之一。
-- 站点文件：<code>index.html</code>、<code>assets/style.css</code>、<code>assets/app.js</code>、<code>assets/data.js</code>。<code>app.js</code> 是通用渲染器，不要为单个仓库写特例。
-- 公开边界：不得写入真实姓名、学校、联系方式、财务数字、私人文本。
+- <code>index.html</code> 是构建产物，不要手改；正典是 <code>data/guide.json</code> + <code>src/guide.template.html</code>。
+- 三组数据的条数固定为 <code>ai: 59</code>、<code>study: 65</code>、<code>jobs: 200</code>；增删条目要同步改 <code>scripts/validate.py</code> 的期望值。
+- 每条记录必须保留 <code>id</code> 与 <code>urls</code>（jobs 为 <code>links</code>）。编号删除后留空，不重排。
+- 页面保持单文件自包含：不引外部 script、样式、字体、统计脚本。
+- 隐私边界：不把姓名、学号、联系方式、账号密码、精确住址写进任何文件；仓库保持私有。
 
 ## 3. 数据契约
 
 ~~~json
 {
-  "meta": {"title": "...", "version": "1.0", "updated": "2026-12-01", "license": "CC BY 4.0"},
-  "chapters": [
-    {"id": "01", "slug": "spec", "group": "方法", "title": "规格",
-     "sub": "在写提示词之前，先写一页规格", "essence": "...", "body": "Markdown 正文"}
-  ]
+  "ai":    [{"id": 1, "group": "赛事与组队", "title": "...", "status": "2026.12.15",
+             "proof": "官网赛程", "info": "...", "action": "...", "urls": ["https://..."]}],
+  "study": [{"id": 1, "group": "保留学籍", "status": "待核实", "country": "多国",
+             "school": "...", "program": "...", "fund": "...", "budget": "...",
+             "when": "...", "gate": "...", "fit": "...", "urls": ["https://..."]}],
+  "jobs":  [{"id": 1, "company": "...", "position": "...", "city": "上海",
+             "group": "设计／用研实习", "type": "I", "sector": "数字制造",
+             "evidence": "官网职位索引", "info": "...", "advice": "...", "links": ["https://..."]}],
+  "prompt": "页面底部提示词全文"
 }
 ~~~
-
-<code>body</code> 支持 Markdown 子集：二级与三级标题、无序与有序列表、引用、表格、三波浪线代码块、粗体。不要用 HTML 标签。
 
 ## 4. 命令
 
 ~~~bash
-python scripts/validate.py     # 结构、唯一性、禁词、文档存在性；失败退出码 1
-python scripts/build_data.py   # 由 JSON 重新生成 assets/data.js
-python -m http.server 8000     # 本地预览
+python scripts/build.py      # data/guide.json + 模板 → index.html
+python scripts/validate.py   # 结构、条数、同步、自包含；失败退出码 1
+python -m http.server 8000   # 本地预览
 ~~~
 
-无需安装任何依赖。Python ≥ 3.9。
+Python ≥ 3.9，无第三方依赖。
 
-## 5. 风格
+## 5. 新增一条记录
 
-- 中文正文用中文标点；数字与英文两侧留半角空格。
-- 标题用衬线，正文用无衬线（见 <code>assets/style.css</code> 的衬线变量）。
-- 一段不超过 4 行；每章先给结论，再给做法。
-- 不用"赋能、闭环、抓手、生态位"这类词；不写无法证伪的句子。
+1. 在对应数组末尾追加，取下一个未用 <code>id</code>，保持升序。
+2. 打开官方页面，记录日期、门槛、名额；页面冲突时在正文写明"页面 A 写 X，页面 B 写 Y"。
+3. 不确定的写"待核实"，不要写成"可报名"。
+4. 追加来源 URL，保留原始链接。
+5. 跑 <code>build.py</code> 与 <code>validate.py</code>，确认新条目能在页面搜索到。
 
-## 6. 禁止
+## 6. 风格
 
-- 不得编造来源、日期、金额；不确定就写"待核"。
-- 不得改 <code>assets/app.js</code> 的公共行为（分页、搜索、深链）而不改另外两个同系列仓库。
-- 不得引入 npm 依赖、CDN 字体、外链统计脚本。
-- 不得把私有数据（个人、学校、财务）写进任何文件。
+- 中文用中文标点；数字与英文两侧留半角空格。
+- 每条先给结论，再给动作；一句话说清"谁、什么时候、要什么"。
+- 不用"含金量高""性价比之王"这类无法核实的形容。
 
-## 7. 修改流程
+## 7. 禁止
 
-1. 改 <code>data/fieldbook.json</code>（正典）与对应 <code>docs/NN-slug.md</code>。
-2. 跑 <code>python scripts/validate.py</code>。
-3. 跑 <code>python scripts/build_data.py</code> 重新生成站点数据。
-4. 本地起服务，确认新增章节可搜到、可深链（例如 <code>#r-15</code>）。
-5. 提交信息用 <code>docs: 新增 15 xxx</code> 这类前缀。
+- 不得编造日期、金额、名额；不确定写"待核实"。
+- 不得把"待核实/线索"写成"可报名/在招"。
+- 不得引入 npm 依赖、CDN 字体、外链统计。
+- 不得把仓库改为公开，除非所有者明确要求。
 
 ## 8. 完成定义
 
-- 校验通过、页面可打开、新章节出现在站点与 <code>docs/00-index.md</code>；
-- <code>README.md</code> 的目录同步；
-- 没有引入新依赖。
+- <code>python scripts/validate.py</code> 退出码 0；
+- <code>index.html</code> 已重建且与 <code>data/guide.json</code> 同步；
+- 新增条目在页面可搜索、可跳转；
+- 没有引入新依赖，没有外链资源。
